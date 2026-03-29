@@ -4,7 +4,7 @@ import APIv1 from "./APIv1";
 /**
  * @category LLMs
  */
-export class Moonshot extends APIv1 {
+export default class Moonshot extends APIv1 {
 
     static override readonly service: ServiceName = "moonshot";
 

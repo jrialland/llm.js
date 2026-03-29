@@ -7,6 +7,7 @@ import Google from "./google";
 import xAI from "./xai";
 import Groq from "./groq";
 import DeepSeek from "./deepseek";
+import Moonshot from "./moonshot";
 import LLM from "./LLM";
 import APIv1 from "./APIv1";
 
@@ -25,12 +26,12 @@ export type { ModelUsageType, ModelTag } from "./ModelUsage";
 /**
  * @category LLMs
  */
-export type LLMServices = Anthropic | Ollama | OpenAI | Google | xAI | Groq | DeepSeek | APIv1;
+export type LLMServices = Anthropic | Ollama | OpenAI | Google | xAI | Groq | DeepSeek | Moonshot | APIv1;
 
 /**
  * @category LLMs
  */
-export type { LLM, Anthropic, Ollama, OpenAI, Google, xAI, Groq, DeepSeek, APIv1 };
+export type { LLM, Anthropic, Ollama, OpenAI, Google, xAI, Groq, DeepSeek, Moonshot, APIv1 };
 
 /**
  * @category Parsers
@@ -50,7 +51,7 @@ export type { GoogleOptions, GoogleTool } from "./google";
 export type { GroqOptions } from "./groq";
 export type { APIv1Options } from "./APIv1";
 
-let SERVICES = [Anthropic, Ollama, OpenAI, Google, xAI, Groq, DeepSeek];
+let SERVICES = [Anthropic, Ollama, OpenAI, Google, xAI, Groq, DeepSeek, Moonshot];
 
 /**
  * @category LLMs
@@ -76,6 +77,7 @@ export interface LLMInterface {
     xAI: typeof xAI;
     Groq: typeof Groq;
     DeepSeek: typeof DeepSeek;
+    Moonshot: typeof Moonshot;
     APIv1: typeof APIv1;
 
     register(LLMClass: typeof LLM): void;
@@ -127,6 +129,7 @@ LLMWrapper.Google = Google;
 LLMWrapper.xAI = xAI;
 LLMWrapper.Groq = Groq;
 LLMWrapper.DeepSeek = DeepSeek;
+LLMWrapper.Moonshot = Moonshot;
 LLMWrapper.APIv1 = APIv1;
 LLMWrapper.LLM = LLM;
 
