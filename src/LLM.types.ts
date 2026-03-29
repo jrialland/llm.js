@@ -4,7 +4,7 @@ import type { OpenAITool } from "./openai";
 /**
  * @category Options
  */
-export type ServiceName = "anthropic" | "ollama" | "openai" | "google" | "xai" | "groq" | "deepseek" | string;
+export type ServiceName = "anthropic" | "ollama" | "openai" | "google" | "xai" | "groq" | "deepseek" | "moonshot" | string;
 
 /**
  * @category Tools
