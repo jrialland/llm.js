@@ -1,5 +1,6 @@
 import type { ServiceName, ToolCall, Model } from "./LLM.types";
 import APIv1 from "./APIv1";
+import ModelUsage from "./ModelUsage";
 
 /**
  * @category LLMs
@@ -82,4 +83,40 @@ export default class Moonshot extends APIv1 {
             throw new Error(`Failed to fetch models: ${response.status} ${response.statusText}`);
         }
     }
+}
+
+// Register Moonshot models with pricing (prices are per 1M tokens, converted to per-token)
+const moonshotModels = [
+    { model: "kimi-k2.5", inputCost: 0.60, outputCost: 3.00, maxTokens: 262144, reasoning: true },
+    { model: "kimi-k2-0905-preview", inputCost: 0.60, outputCost: 2.50, maxTokens: 262144, reasoning: false },
+    { model: "kimi-k2-0711-preview", inputCost: 0.60, outputCost: 2.50, maxTokens: 131072, reasoning: false },
+    { model: "kimi-k2-turbo-preview", inputCost: 1.15, outputCost: 8.00, maxTokens: 262144, reasoning: false },
+    { model: "kimi-k2-thinking", inputCost: 0.60, outputCost: 2.50, maxTokens: 262144, reasoning: true },
+    { model: "kimi-k2-thinking-turbo", inputCost: 1.15, outputCost: 8.00, maxTokens: 262144, reasoning: true },
+];
+
+for (const { model, inputCost, outputCost, maxTokens, reasoning } of moonshotModels) {
+    const tags: import("./ModelUsage").ModelTag[] = [];
+    if (reasoning) tags.push("reasoning");
+    tags.push("tools");
+    
+    ModelUsage.addCustom({
+        model,
+        service: "moonshot",
+        mode: "chat",
+        max_tokens: maxTokens,
+        max_input_tokens: maxTokens,
+        max_output_tokens: maxTokens,
+        input_cost_per_token: inputCost / 1000000,
+        output_cost_per_token: outputCost / 1000000,
+        output_cost_per_reasoning_token: 0,
+        supports_reasoning: reasoning,
+        supports_function_calling: true,
+        supports_vision: true,
+        supports_web_search: false,
+        supports_audio_input: false,
+        supports_audio_output: false,
+        supports_prompt_caching: true,
+        tags
+    });
 }
