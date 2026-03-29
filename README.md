@@ -19,7 +19,7 @@ It works in Node.js and the browser and supports all the important features for 
 await LLM("the color of the sky is"); // blue
 ```
 
-* Same interface for hundreds of LLMs (`OpenAI`, `Google`, `Anthropic`, `Groq`, `Ollama`, `xAI`, `DeepSeek`)
+* Same interface for hundreds of LLMs (`OpenAI`, `Google`, `Anthropic`, `Groq`, `Ollama`, `xAI`, `DeepSeek`, `Moonshot`)
 * [Chat](#chat) using message history
 * [Stream](#streaming) responses instantly (including with thinking, tools, parsers)
 * [Thinking](#thinking) with reasoning models
@@ -65,6 +65,7 @@ export GOOGLE_API_KEY=...
 export GROQ_API_KEY=...
 export DEEPSEEK_API_KEY=...
 export XAI_API_KEY=...
+export MOONSHOT_API_KEY=...
 ```
 
 They can also be included as an <a href="#options">option</a> `{apiKey: "sk-123"}`.
@@ -430,7 +431,7 @@ const llm = new LLM(input, {
 
 **Key Options:**
 
-* **`service`**: Provider (`openai`, `anthropic`, `google`, `xai`, `groq`, `deepseek`, `ollama`)
+* **`service`**: Provider (`openai`, `anthropic`, `google`, `xai`, `groq`, `deepseek`, `moonshot`, `ollama`)
 * **`apiKey`**: API key for service, if not specified attempts to read from environment
 * **`model`**: Specific model name (auto-detected from service if not provided)
 * **`stream`**: Enable real-time streaming responses
@@ -472,6 +473,9 @@ await LLM("the color of the sky is", { service: "xai", model: "grok-beta" });
 
 // DeepSeek with thinking
 await LLM("solve this puzzle", { service: "deepseek", model: "deepseek-reasoner", think: true });
+
+// Moonshot
+await LLM("the color of the sky is", { service: "moonshot", model: "kimi-k2.5" });
 
 // Ollama (local)
 await LLM("the color of the sky is", { model: "llama3.2:3b", service: "ollama" });
@@ -795,6 +799,7 @@ blue
 
 ## Changelog
 
+- 03/28/2026 — `v1.1.0` — Added Moonshot AI support
 - 06/14/2025 — `v1.0.1` — Better model features support and tags
 - 06/13/2025 — `v1.0.0` — Added thinking mode, extended responses, token/cost usage, model management, TypeScript. Removed Together, Perplexity, Llamafile
 - 01/27/2025 — `v0.8.0` — Added DeepSeek
